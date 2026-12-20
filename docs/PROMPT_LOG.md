@@ -134,3 +134,6 @@ Dokumen ini mencatat seluruh **prompt utama** dari pembuat proyek, langkah penge
 - **Prompt Utama #22 (Proporsi Smartphone Asli pada Mockup `#masalah`):**
   > "cocok, tapi saya ada revisi sedikit diberanda. saya inggin dimensi mockupnya jangan nanggung. mobile / tab pilih salah satu di section masalah"
   - Memperbarui proporsi mockup `#masalah` menjadi dimensi smartphone sejati (`max-width: 288px`, `min-height: 560px`, rasio ramping ~`1:1.95`) agar konsisten dengan pengalaman mobile-first.
+- **Prompt Utama #23 (Pembuatan Favicon Web sebelum Deploy Vercel):**
+  > "buatkan ico untuk web nya dulu sebelum saya deploy di vercel"
+  - Membuat `src/app/favicon.ico` (multi-size 16×16 & 32×32), `src/app/icon.svg`, dan `src/app/apple-icon.png` (180×180) dengan mark geometris 4-keping BelajarPas, lalu diproses melalui branch `feat/add-web-favicon` → Pull Request → squash-merge ke `main`.
