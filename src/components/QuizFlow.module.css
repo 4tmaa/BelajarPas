@@ -1,0 +1,362 @@
+.shell {
+  min-height: 100svh;
+  width: 100%;
+  background-color: var(--bg-page);
+  box-sizing: border-box;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-quiz);
+  margin-inline: auto;
+  padding-inline: var(--container-padding);
+  padding-block: 1rem 3rem;
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.topBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.25rem 1.25rem;
+  border-bottom: 1px solid var(--border-default);
+  margin-bottom: 2rem;
+}
+
+.brandLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 48px;
+  text-decoration: none;
+  color: var(--text-primary);
+  border-radius: 10px;
+  min-width: 0;
+}
+
+.brandLogo {
+  flex-shrink: 0;
+  display: block;
+}
+
+.brandText {
+  font-weight: 800;
+  font-size: 1.125rem;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  line-height: 1;
+}
+
+.homeLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding-inline: 0.375rem;
+  border-radius: 10px;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: #4F2C9E;
+  text-decoration: underline;
+  text-decoration-color: rgba(79, 44, 158, 0.35);
+  text-underline-offset: 4px;
+  transition: color var(--transition-fast), text-decoration-color var(--transition-fast);
+  flex-shrink: 0;
+}
+
+.homeLink:hover {
+  color: #2E1A57;
+  text-decoration-color: #2E1A57;
+}
+
+.brandLink:focus-visible,
+.homeLink:focus-visible,
+.optionButton:focus-visible,
+.secondaryButton:focus-visible,
+.primaryButton:focus-visible {
+  outline: 3px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+.progressSection {
+  margin-bottom: 1.75rem;
+}
+
+.progressMeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.625rem;
+  flex-wrap: wrap;
+}
+
+.progressStepText {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--accent-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.progressCountText {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.progressTrack {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background-color: #EFEAF9;
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  border-radius: 999px;
+  background-color: var(--accent-primary);
+  transition: width var(--transition-base);
+}
+
+.questionSection {
+  min-width: 0;
+}
+
+.questionTitle {
+  margin: 0 0 1.5rem;
+  font-size: clamp(1.35rem, 3.2vw, 1.75rem);
+  font-weight: 800;
+  line-height: 1.28;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+.optionGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  min-width: 0;
+}
+
+.optionButton {
+  width: 100%;
+  min-height: 60px;
+  padding: 0.875rem 1rem;
+  border-radius: 14px;
+  border: 1.5px solid var(--border-default);
+  background-color: var(--bg-surface);
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  text-align: left;
+  cursor: pointer;
+  box-sizing: border-box;
+  font-family: inherit;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.optionButton:hover {
+  border-color: #A78BFA;
+  background-color: #FCFAFF;
+}
+
+.optionButton:active {
+  transform: scale(0.995);
+}
+
+.optionButtonSelected {
+  background-color: var(--accent-soft);
+  border-color: var(--accent-primary);
+}
+
+.optionButtonSelected:hover {
+  background-color: var(--accent-soft);
+  border-color: var(--accent-primary-hover);
+}
+
+.optionBadge {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background-color: var(--bg-lavender);
+  color: var(--pastel-purple-text);
+  font-size: 0.875rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.optionBadgeSelected {
+  background-color: var(--accent-primary);
+  color: #FFFFFF;
+}
+
+.optionText {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.96875rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--text-primary);
+  overflow-wrap: break-word;
+}
+
+.optionTextSelected {
+  color: #2E1A57;
+}
+
+.optionCheck {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid #CBD5E1;
+  background-color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.optionCheckSelected {
+  border-color: var(--accent-primary);
+  background-color: var(--accent-primary);
+  color: #FFFFFF;
+}
+
+.navRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.875rem;
+  margin-top: 2rem;
+}
+
+.navRowSingle {
+  justify-content: flex-end;
+}
+
+.secondaryButton {
+  min-height: 52px;
+  padding: 0 1.25rem;
+  border-radius: 14px;
+  border: 1.5px solid #CBD5E1;
+  background-color: #FFFFFF;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.96875rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  transition: border-color var(--transition-fast), color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.secondaryButton:hover {
+  border-color: #94A3B8;
+  color: var(--text-primary);
+  background-color: #F8FAFC;
+}
+
+.primaryButton {
+  min-height: 52px;
+  padding: 0 1.5rem;
+  border-radius: 14px;
+  border: 1px solid #5B36B0;
+  border-bottom: 4px solid #432288;
+  background-color: var(--accent-primary);
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  transition: background-color var(--transition-fast), transform var(--transition-fast), border-bottom-width var(--transition-fast);
+}
+
+.primaryButton:hover:not(:disabled) {
+  background-color: #774FD2;
+  transform: translateY(-1px);
+}
+
+.primaryButton:active:not(:disabled) {
+  border-bottom-width: 2px;
+  transform: translateY(2px);
+}
+
+.primaryButton:disabled {
+  background-color: #E2E8F0;
+  border-color: #CBD5E1;
+  border-bottom: 4px solid #CBD5E1;
+  color: #475569;
+  cursor: not-allowed;
+  transform: none;
+}
+
+@media (max-width: 520px) {
+  .navRow {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+    gap: 0.75rem;
+  }
+
+  .navRowSingle {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .secondaryButton,
+  .primaryButton {
+    width: 100%;
+    padding-inline: 0.75rem;
+    font-size: 0.9375rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .container {
+    padding-inline: 1.25rem;
+    padding-block: 0.75rem 2.5rem;
+  }
+
+  .topBar {
+    margin-bottom: 1.5rem;
+  }
+
+  .optionButton {
+    padding: 0.875rem;
+    gap: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progressFill,
+  .optionButton,
+  .optionBadge,
+  .optionCheck,
+  .homeLink,
+  .secondaryButton,
+  .primaryButton {
+    transition: none;
+    transform: none;
+  }
+
+  .optionButton:active,
+  .primaryButton:hover:not(:disabled),
+  .primaryButton:active:not(:disabled) {
+    transform: none;
+  }
+}
