@@ -1,0 +1,257 @@
+.hero {
+  background-color: var(--bg-page);
+}
+
+.brandRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 1rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 44px;
+  text-decoration: none;
+  color: var(--text-primary);
+  border-radius: 10px;
+}
+
+.brand:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 4px;
+}
+
+.brandMark {
+  flex-shrink: 0;
+  display: block;
+}
+
+.brandText {
+  font-size: 1.1875rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.heroGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: 1.25rem;
+  padding-block: 0.75rem 2.25rem;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.875rem;
+  min-width: 0;
+}
+
+.headline {
+  margin: 0;
+  font-size: clamp(2rem, 6.5vw, 3.75rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+  text-wrap: balance;
+}
+
+.subheadline {
+  margin: 0;
+  max-width: 38ch;
+  font-size: clamp(0.96875rem, 1.4vw, 1.125rem);
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+.primaryCta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 54px;
+  padding: 0 1.875rem;
+  border-radius: 14px;
+  border: 1px solid #5B36B0;
+  border-bottom: 4px solid #432288;
+  background-color: var(--accent-primary);
+  color: #FFFFFF;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-align: center;
+  text-decoration: none;
+  transition:
+    background-color var(--transition-fast),
+    border-bottom-width var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.primaryCta:hover {
+  background-color: #774FD2;
+  transform: translateY(-1px);
+}
+
+.primaryCta:active {
+  border-bottom-width: 2px;
+  transform: translateY(2px);
+}
+
+.primaryCta:focus-visible {
+  outline: 3px solid var(--accent-primary);
+  outline-offset: 3px;
+}
+
+.secondaryCta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  min-height: 44px;
+  padding: 0.25rem 0.375rem;
+  border: none;
+  background-color: transparent;
+  color: #4F2C9E;
+  font-size: 0.96875rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  position: relative;
+  transition: color var(--transition-fast);
+}
+
+.secondaryCta::after {
+  content: "";
+  position: absolute;
+  left: 0.375rem;
+  right: 0.375rem;
+  bottom: 0.45rem;
+  height: 2px;
+  border-radius: 2px;
+  background-color: #C4B5FD;
+  transition:
+    background-color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.secondaryCta:hover {
+  color: #2E1A57;
+}
+
+.secondaryCta:hover::after {
+  background-color: var(--accent-primary);
+  transform: scaleX(1.04);
+}
+
+.secondaryCta:active {
+  transform: translateY(1px);
+}
+
+.secondaryCta:focus-visible {
+  outline: 3px solid var(--accent-primary);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+.media {
+  order: -1;
+  width: 100%;
+  min-width: 0;
+}
+
+.heroImage {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 260px;
+  margin-inline: auto;
+  border-radius: 18px;
+}
+
+@media (min-width: 640px) {
+  .heroImage {
+    max-width: 360px;
+  }
+
+  .actions {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    width: auto;
+  }
+
+  .primaryCta,
+  .secondaryCta {
+    width: auto;
+  }
+}
+
+@media (min-width: 860px) {
+  .brandRow {
+    justify-content: flex-start;
+    padding-top: 2rem;
+  }
+
+  .heroGrid {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: clamp(2rem, 4vw, 3.5rem);
+    padding-block: 2rem 4.5rem;
+  }
+
+  .content {
+    align-items: flex-start;
+    text-align: left;
+    gap: 1.25rem;
+  }
+
+  .subheadline {
+    max-width: 44ch;
+  }
+
+  .actions {
+    justify-content: flex-start;
+    margin-top: 0.5rem;
+  }
+
+  .media {
+    order: 0;
+  }
+
+  .heroImage {
+    max-width: 540px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .primaryCta,
+  .secondaryCta {
+    transition: none;
+  }
+
+  .primaryCta:hover,
+  .primaryCta:active,
+  .secondaryCta:hover,
+  .secondaryCta:active {
+    transform: none;
+  }
+}
